@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Web app luyện đặt câu, điền câu và dịch Anh-Việt theo level A1-C2."
+    />
+    <title>Sentence Flow - English Trainer</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script defer src="./data.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Level và tiến độ">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">SF</span>
+          <div>
+            <h1>Sentence Flow</h1>
+            <p>Đặt câu, điền câu, dịch Anh-Việt</p>
+          </div>
+        </div>
+
+        <section class="progress-panel" aria-label="Tiến độ học">
+          <div class="progress-copy">
+            <span id="overallProgressLabel">0%</span>
+            <p>Đã nắm</p>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="overallProgressFill" class="progress-fill"></div>
+          </div>
+        </section>
+
+        <nav id="levelNav" class="level-nav" aria-label="Chọn level"></nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p id="lessonKicker" class="eyebrow"></p>
+            <h2 id="lessonTitle"></h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="listenButton" class="icon-button" type="button" aria-label="Nghe câu tiếng Anh" data-tooltip="Nghe câu tiếng Anh">
+              <i data-lucide="volume-2" aria-hidden="true"></i>
+            </button>
+            <button id="resetProgressButton" class="icon-button" type="button" aria-label="Xóa tiến độ" data-tooltip="Xóa tiến độ">
+              <i data-lucide="trash-2" aria-hidden="true"></i>
+            </button>
+          </div>
+        </header>
+
+        <section class="practice-layout" aria-label="Khu vực luyện tập">
+          <section class="practice-panel">
+            <div class="mode-tabs" role="tablist" aria-label="Dạng bài">
+              <button class="mode-tab is-active" type="button" data-mode="arrange" role="tab" aria-selected="true">
+                <i data-lucide="blocks" aria-hidden="true"></i>
+                Sắp xếp
+              </button>
+              <button class="mode-tab" type="button" data-mode="cloze" role="tab" aria-selected="false">
+                <i data-lucide="brackets" aria-hidden="true"></i>
+                Điền câu
+              </button>
+              <button class="mode-tab" type="button" data-mode="translate" role="tab" aria-selected="false">
+                <i data-lucide="languages" aria-hidden="true"></i>
+                Dịch
+              </button>
+              <button class="mode-tab" type="button" data-mode="reflex" role="tab" aria-selected="false">
+                <i data-lucide="zap" aria-hidden="true"></i>
+                Phản xạ
+              </button>
+            </div>
+
+            <div id="promptCard" class="prompt-card"></div>
+            <div id="exerciseMount" class="exercise-mount"></div>
+            <p id="feedback" class="feedback" role="status"></p>
+
+            <div class="practice-actions">
+              <button id="checkButton" class="primary-button" type="button">
+                <i data-lucide="check" aria-hidden="true"></i>
+                Kiểm tra
+              </button>
+              <button id="hintButton" class="secondary-button" type="button">
+                <i data-lucide="lightbulb" aria-hidden="true"></i>
+                Gợi ý
+              </button>
+              <button id="nextButton" class="secondary-button" type="button">
+                Câu tiếp
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </section>
+
+          <aside class="reference-panel" aria-label="Dịch và giải thích">
+            <div class="reference-head">
+              <div>
+                <p class="eyebrow">Anh - Việt</p>
+                <h3>Bản đồ câu</h3>
+              </div>
+              <button id="toggleAnswerButton" class="text-button" type="button">Hiện đáp án</button>
+            </div>
+
+            <div id="answerBox" class="answer-box is-hidden"></div>
+            <div id="chunkList" class="chunk-list"></div>
+            <div id="tipBox" class="tip-box"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
